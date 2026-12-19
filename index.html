@@ -2,523 +2,624 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LNGSHOT MUSIC ARCHIVE</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <style>
-        /* ========= 全站基本設定 ========= */
-        * {
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
+<title>LNGSHOT 音樂典藏館</title>
 
-        body {
-            margin: 0;
-            font-family: "Microsoft JhengHei", sans-serif;
-            background: #ffffff;
-            color: #222222;
-            text-align: center;
-        }
+<style>
+/* ===== 全站基本設定 ===== */
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
 
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
+:root {
+    --bg: #080d1b;
+    --panel: #101a30;
+    --panel2: #14233c;
+    --cyan: #00e5ff;
+    --blue: #367cff;
+    --text: #e9f7ff;
+    --muted: #91a8bd;
+    --line: rgba(0,229,255,.25);
+}
 
-        /* ========= 網站最上方 ========= */
-        header {
-            background: #ffffff;
-            color: #111111;
-            padding: 45px 15px 30px;
-            text-align: center;
-        }
+body {
+    margin: 0;
+    font-family: "Microsoft JhengHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    text-align: center;
+}
 
-        header h1 {
-            font-size: 32px;
-            letter-spacing: 4px;
-            margin: 0 0 12px;
-        }
+a {
+    color: inherit;
+    text-decoration: none;
+}
 
-        header p {
-            color: #777777;
-            font-size: 13px;
-            letter-spacing: 3px;
-            margin: 0;
-        }
+/* ===== 科技背景效果 ===== */
+body {
+    background-image:
+        linear-gradient(rgba(0,229,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,229,255,.035) 1px, transparent 1px);
+    background-size: 35px 35px;
+}
 
-        /* ========= 手機版漢堡選單 ========= */
-        .menu-btn {
-            display: none;
-            background: #222222;
-            color: #ffffff;
-            padding: 13px;
-            font-size: 18px;
-            cursor: pointer;
-            text-align: center;
-        }
+/* ===== 網站標題 ===== */
+header {
+    padding: 55px 15px 40px;
+    background: linear-gradient(135deg,#080d1b,#102344);
+    border-bottom: 1px solid var(--line);
+}
 
-        /* ========= 主選單 ========= */
-        nav {
-            background: #222222;
-            text-align: center;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
+header h1 {
+    color: var(--cyan);
+    font-size: 34px;
+    letter-spacing: 5px;
+    text-shadow: 0 0 15px rgba(0,229,255,.6);
+    margin: 0 0 15px;
+}
 
-        nav ul {
-            list-style: none;
-            margin: 0;
-            padding: 0;
-        }
+header p {
+    color: var(--muted);
+    font-size: 13px;
+    letter-spacing: 4px;
+}
 
-        nav > ul > li {
-            display: inline-block;
-        }
+/* ===== 手機選單按鈕 ===== */
+.menu-btn {
+    display: none;
+    padding: 14px;
+    background: var(--panel2);
+    color: var(--cyan);
+    cursor: pointer;
+}
 
-        nav a {
-            display: block;
-            padding: 18px 20px;
-            color: #ffffff;
-            font-size: 13px;
-            letter-spacing: 1px;
-            transition: 0.3s;
-        }
+/* ===== 主選單 ===== */
+#centeredmenu {
+    width: 100%;
+    background: #0c162a;
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
 
-        nav a:hover {
-            background: #555555;
-        }
+#centeredmenu > ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+}
 
-        /* ========= 共用區塊設定 ========= */
-        section {
-            padding: 75px 20px;
-            text-align: center;
-            scroll-margin-top: 65px;
-        }
+#centeredmenu > ul > li {
+    position: relative;
+}
 
-        .section-title {
-            font-size: 27px;
-            letter-spacing: 3px;
-            margin-bottom: 12px;
-        }
+#centeredmenu ul li a {
+    display: block;
+    padding: 19px 23px;
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: #d7eaff;
+    transition: .3s;
+}
 
-        .section-subtitle {
-            color: #888888;
-            font-size: 14px;
-            margin-bottom: 35px;
-        }
+#centeredmenu ul li a:hover {
+    color: var(--cyan);
+    background: #142744;
+    text-shadow: 0 0 10px var(--cyan);
+    border-bottom: 2px solid var(--cyan);
+}
 
-        .container {
-            max-width: 1100px;
-            margin: auto;
-        }
+/* ===== 下拉式子選單 ===== */
+#centeredmenu ul ul {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 190px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    background: #101d34;
+    border: 1px solid var(--line);
+    box-shadow: 0 8px 25px rgba(0,0,0,.5);
+}
 
-        /* ========= 首頁 HOME ========= */
-        #home {
-            background: #f3f3f3;
-            padding: 110px 20px;
-        }
+#centeredmenu ul ul li a {
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 1px solid rgba(0,229,255,.12);
+}
 
-        #home h2 {
-            font-size: 42px;
-            letter-spacing: 5px;
-            margin: 0 0 20px;
-        }
+#centeredmenu ul li:hover > ul {
+    display: block;
+}
 
-        #home p {
-            color: #666666;
-            font-size: 16px;
-            line-height: 2;
-        }
+#centeredmenu ul ul li a:hover {
+    background: #12304b;
+}
 
-        .home-button {
-            display: inline-block;
-            margin-top: 25px;
-            padding: 12px 30px;
-            border: 1px solid #222222;
-            transition: 0.3s;
-        }
+/* ===== 共用區塊 ===== */
+section {
+    padding: 80px 20px;
+    scroll-margin-top: 70px;
+}
 
-        .home-button:hover {
-            background: #222222;
-            color: #ffffff;
-        }
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
 
-        /* ========= 作品卡片 ========= */
-        .card-list {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 25px;
-        }
+.section-title {
+    color: var(--cyan);
+    font-size: 28px;
+    letter-spacing: 4px;
+    text-shadow: 0 0 12px rgba(0,229,255,.4);
+}
 
-        .card {
-            width: 230px;
-            text-align: center;
-        }
+.section-subtitle {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 40px;
+}
 
-        .card img {
-            width: 100%;
-            aspect-ratio: 1 / 1;
-            object-fit: cover;
-            background: #eeeeee;
-            display: block;
-        }
+/* ===== 首頁 ===== */
+#home {
+    padding: 130px 20px;
+    background: linear-gradient(135deg,#0b1930,#102d4b,#091426);
+    border-bottom: 1px solid var(--line);
+}
 
-        .card h3 {
-            font-size: 16px;
-            margin: 15px 0 8px;
-        }
+#home h2 {
+    font-size: 58px;
+    letter-spacing: 8px;
+    color: var(--cyan);
+    text-shadow: 0 0 25px rgba(0,229,255,.65);
+    margin: 0 0 25px;
+}
 
-        .card p {
-            font-size: 13px;
-            color: #888888;
-            line-height: 1.8;
-        }
+#home p {
+    color: #c0d7ed;
+    line-height: 2.2;
+}
 
-        /* ========= 歌曲清單 ========= */
-        .song-list {
-            max-width: 700px;
-            margin: auto;
-        }
+.home-button {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 14px 35px;
+    color: var(--cyan);
+    border: 1px solid var(--cyan);
+    transition: .3s;
+}
 
-        .song-item {
-            padding: 18px;
-            border-bottom: 1px solid #dddddd;
-            text-align: center;
-        }
+.home-button:hover {
+    background: var(--cyan);
+    color: #07111f;
+    box-shadow: 0 0 25px rgba(0,229,255,.5);
+}
 
-        .song-item h3 {
-            font-size: 16px;
-            margin: 0 0 8px;
-        }
+/* ===== 作品卡片 ===== */
+.card-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 28px;
+}
 
-        .song-item p {
-            font-size: 13px;
-            color: #888888;
-            margin: 0;
-        }
+.card {
+    width: 230px;
+    background: var(--panel);
+    padding: 12px;
+    border: 1px solid var(--line);
+    transition: .3s;
+}
 
-        /* ========= 灰色區塊 ========= */
-        .gray-section {
-            background: #f5f5f5;
-        }
+.card:hover {
+    transform: translateY(-8px);
+    border-color: var(--cyan);
+    box-shadow: 0 0 22px rgba(0,229,255,.2);
+}
 
-        /* ========= 影片區域 ========= */
-        .video-placeholder {
-            max-width: 650px;
-            margin: auto;
-            padding: 55px 20px;
-            background: #eeeeee;
-            color: #555555;
-        }
+.card img {
+    width: 100%;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    display: block;
+}
 
-        /* ========= 官方連結 ========= */
-        .official-links {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
+.card h3 {
+    font-size: 16px;
+    color: var(--cyan);
+    margin: 17px 0 8px;
+}
 
-        .official-links a {
-            border: 1px solid #333333;
-            padding: 12px 25px;
-            font-size: 14px;
-            transition: 0.3s;
-        }
+.card p {
+    font-size: 13px;
+    color: var(--muted);
+}
 
-        .official-links a:hover {
-            background: #222222;
-            color: #ffffff;
-        }
+/* ===== 歌曲清單 ===== */
+.song-list {
+    max-width: 700px;
+    margin: auto;
+}
 
-        /* ========= 頁尾 ========= */
-        footer {
-            background: #222222;
-            color: #ffffff;
-            text-align: center;
-            padding: 30px 15px;
-            font-size: 12px;
-            letter-spacing: 1px;
-        }
+.song-item {
+    padding: 22px;
+    margin-bottom: 12px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    transition: .3s;
+}
 
-        /* ========= RWD 手機版 ========= */
-        @media (max-width: 768px) {
+.song-item:hover {
+    background: var(--panel2);
+    border-color: var(--cyan);
+    box-shadow: 0 0 15px rgba(0,229,255,.15);
+}
 
-            header h1 {
-                font-size: 25px;
-            }
+.song-item h3 {
+    color: var(--cyan);
+    font-size: 17px;
+    margin: 0 0 10px;
+}
 
-            .menu-btn {
-                display: block;
-            }
+.song-item p {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 0;
+}
 
-            nav > ul {
-                display: none;
-            }
+/* ===== 深色區塊 ===== */
+.gray-section {
+    background: rgba(16,26,48,.85);
+}
 
-            nav > ul.active {
-                display: block;
-            }
+/* ===== 影片區域 ===== */
+.video-placeholder {
+    max-width: 650px;
+    margin: auto;
+    padding: 65px 20px;
+    background: var(--panel);
+    border: 1px solid var(--cyan);
+    color: var(--cyan);
+    box-shadow: 0 0 20px rgba(0,229,255,.1);
+}
 
-            nav > ul > li {
-                display: block;
-                border-bottom: 1px solid #444444;
-            }
+/* ===== 官方連結 ===== */
+.official-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
 
-            nav a {
-                padding: 15px;
-            }
+.official-links a {
+    border: 1px solid var(--cyan);
+    padding: 13px 25px;
+    color: var(--cyan);
+    transition: .3s;
+}
 
-            #home {
-                padding: 80px 15px;
-            }
+.official-links a:hover {
+    background: var(--cyan);
+    color: #07111f;
+    box-shadow: 0 0 20px rgba(0,229,255,.4);
+}
 
-            #home h2 {
-                font-size: 30px;
-            }
+/* ===== 頁尾 ===== */
+footer {
+    background: #050a14;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    padding: 35px 15px;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
 
-            section {
-                padding: 55px 15px;
-            }
+/* ===== 手機版 ===== */
+@media(max-width:768px) {
 
-            .card {
-                width: 45%;
-            }
+    header h1 {
+        font-size: 24px;
+    }
 
-            .section-title {
-                font-size: 23px;
-            }
-        }
+    .menu-btn {
+        display: block;
+    }
 
-        @media (max-width: 480px) {
-            .card {
-                width: 100%;
-                max-width: 300px;
-            }
-        }
+    #centeredmenu > ul {
+        display: none;
+        flex-direction: column;
+    }
 
-    </style>
+    #centeredmenu > ul.active {
+        display: flex;
+    }
+
+    #centeredmenu ul li a {
+        padding: 16px;
+    }
+
+    #centeredmenu ul ul {
+        position: static;
+        width: 100%;
+        box-shadow: none;
+        border: none;
+        background: #14233c;
+    }
+
+    #centeredmenu ul li:hover > ul {
+        display: block;
+    }
+
+    #home {
+        padding: 90px 15px;
+    }
+
+    #home h2 {
+        font-size: 38px;
+    }
+
+    section {
+        padding: 60px 15px;
+    }
+
+    .card {
+        width: 45%;
+    }
+}
+
+@media(max-width:480px) {
+    .card {
+        width: 100%;
+        max-width: 300px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <!-- ========= 網站標題 ========= -->
-    <header>
-        <h1>LNGSHOT MUSIC ARCHIVE</h1>
-        <p>MORE THAN JUST MUSIC.</p>
-    </header>
+<!-- 網站標題 -->
+<header>
+    <h1>LNGSHOT MUSIC ARCHIVE</h1>
+    <p>不只是音樂・探索無限可能</p>
+</header>
 
-    <!-- ========= 手機版選單按鈕 ========= -->
-    <div class="menu-btn" onclick="toggleMenu()">
-        ☰ 選單
+<!-- 手機選單 -->
+<div class="menu-btn" onclick="toggleMenu()">
+    ☰ 開啟導覽選單
+</div>
+
+<!-- 主選單與下拉選單 -->
+<nav id="centeredmenu">
+    <ul id="menu">
+
+        <li>
+            <a href="#home">首頁</a>
+        </li>
+
+        <li>
+            <a href="#discography">音樂作品 ▾</a>
+            <ul>
+                <li><a href="#discography">專輯總覽</a></li>
+                <li><a href="#singles">數位單曲</a></li>
+                <li><a href="#collaboration">合作作品</a></li>
+            </ul>
+        </li>
+
+        <li>
+            <a href="#singles">單曲介紹</a>
+        </li>
+
+        <li>
+            <a href="#music-video">音樂影片</a>
+            <ul>
+                <li><a href="#music-video">官方 MV</a></li>
+            </ul>
+        </li>
+
+        <li>
+            <a href="#collaboration">合作作品</a>
+        </li>
+
+        <li>
+            <a href="#official-links">官方平台 ▾</a>
+            <ul>
+                <li><a href="https://www.youtube.com/@LNGSHOT4SHO" target="_blank" rel="noopener">YouTube</a></li>
+                <li><a href="https://open.spotify.com/" target="_blank" rel="noopener">Spotify</a></li>
+                <li><a href="https://music.apple.com/" target="_blank" rel="noopener">Apple Music</a></li>
+                <li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></li>
+            </ul>
+        </li>
+
+    </ul>
+</nav>
+
+<!-- 首頁 -->
+<section id="home">
+    <div class="container">
+        <h2>LNGSHOT</h2>
+
+        <p>
+            歡迎來到 LNGSHOT 音樂典藏館<br>
+            探索 LNGSHOT 的音樂世界與精彩作品
+        </p>
+
+        <a href="#discography" class="home-button">
+            探索音樂作品 →
+        </a>
     </div>
+</section>
 
-    <!-- ========= 六大導覽分類 ========= -->
-    <nav>
-        <ul id="menu">
-            <li><a href="#home">HOME</a></li>
-            <li><a href="#discography">DISCOGRAPHY</a></li>
-            <li><a href="#singles">SINGLES</a></li>
-            <li><a href="#music-video">MUSIC VIDEO</a></li>
-            <li><a href="#collaboration">COLLABORATION</a></li>
-            <li><a href="#official-links">OFFICIAL LINKS</a></li>
-        </ul>
-    </nav>
+<!-- 音樂作品總覽 -->
+<section id="discography">
+    <div class="container">
 
-    <!-- ========= HOME 首頁 ========= -->
-    <section id="home">
-        <div class="container">
-            <h2>LNGSHOT</h2>
+        <h2 class="section-title">音樂作品總覽</h2>
 
-            <p>
-                Discover the Sound of LNGSHOT
-                <br>
-                探索 LNGSHOT 的音樂世界
-            </p>
+        <p class="section-subtitle">
+            專輯・迷你專輯・音樂作品
+        </p>
 
-            <a href="#discography" class="home-button">
-                EXPLORE MUSIC
-            </a>
-        </div>
-    </section>
+        <div class="card-list">
 
-    <!-- ========= DISCOGRAPHY 音樂作品總覽 ========= -->
-    <section id="discography">
-        <div class="container">
-
-            <h2 class="section-title">DISCOGRAPHY</h2>
-
-            <p class="section-subtitle">
-                音樂作品總覽｜專輯・迷你專輯・混音帶
-            </p>
-
-            <div class="card-list">
-
-                <div class="card">
-                    <img src="images/shot-callers.jpg"
-                         alt="SHOT CALLERS 專輯封面">
-
-                    <h3>SHOT CALLERS</h3>
-                    <p>Mini Album</p>
-                </div>
-
-                <div class="card">
-                    <img src="images/training-day.jpg"
-                         alt="Training Day 專輯封面">
-
-                    <h3>Training Day</h3>
-                    <p>Mini Album</p>
-                </div>
-
-                <div class="card">
-                    <img src="images/swish.jpg"
-                         alt="S.W.I.S.H. 專輯封面">
-
-                    <h3>S.W.I.S.H.</h3>
-                    <p>Mini Album</p>
-                </div>
-
+            <div class="card">
+                <img src="images/shot-callers.jpg"
+                     alt="SHOT CALLERS 專輯封面">
+                <h3>SHOT CALLERS</h3>
+                <p>迷你專輯</p>
             </div>
-        </div>
-    </section>
 
-    <!-- ========= SINGLES 單曲介紹 ========= -->
-    <section id="singles" class="gray-section">
-        <div class="container">
-
-            <h2 class="section-title">SINGLES</h2>
-
-            <p class="section-subtitle">
-                單曲介紹｜數位單曲・歌曲資訊
-            </p>
-
-            <div class="song-list">
-
-                <div class="song-item">
-                    <h3>SAUCIN'</h3>
-                    <p>Digital Single</p>
-                </div>
-
-                <div class="song-item">
-                    <h3>MOONWALKIN'</h3>
-                    <p>Title Track</p>
-                </div>
-
-                <div class="song-item">
-                    <h3>MASTЕРPIECE</h3>
-                    <p>Digital Single</p>
-                </div>
-
+            <div class="card">
+                <img src="images/training-day.jpg"
+                     alt="Training Day 專輯封面">
+                <h3>Training Day</h3>
+                <p>迷你專輯</p>
             </div>
-        </div>
-    </section>
 
-    <!-- ========= MUSIC VIDEO 音樂影片 ========= -->
-    <section id="music-video">
-        <div class="container">
-
-            <h2 class="section-title">MUSIC VIDEO</h2>
-
-            <p class="section-subtitle">
-                音樂影片｜官方 MV・表演影片
-            </p>
-
-            <div class="video-placeholder">
-                <p>▶ 官方音樂影片播放區</p>
-                <p>之後可以在這裡加入 YouTube 影片</p>
+            <div class="card">
+                <img src="images/swish.jpg"
+                     alt="S.W.I.S.H. 專輯封面">
+                <h3>S.W.I.S.H.</h3>
+                <p>迷你專輯</p>
             </div>
 
         </div>
-    </section>
+    </div>
+</section>
 
-    <!-- ========= COLLABORATION 合作作品 ========= -->
-    <section id="collaboration" class="gray-section">
-        <div class="container">
+<!-- 單曲介紹 -->
+<section id="singles" class="gray-section">
+    <div class="container">
 
-            <h2 class="section-title">COLLABORATION</h2>
+        <h2 class="section-title">單曲介紹</h2>
 
-            <p class="section-subtitle">
-                合作作品｜與其他歌手合作的歌曲及音樂作品
-            </p>
+        <p class="section-subtitle">
+            數位單曲・歌曲資訊
+        </p>
 
-            <div class="song-list">
+        <div class="song-list">
 
-                <div class="song-item">
-                    <h3>4SHOBOIZ Vol.2: 4SHOVILLE</h3>
-                    <p>Collaboration with Jay Park</p>
-                </div>
-
+            <div class="song-item">
+                <h3>SAUCIN'</h3>
+                <p>數位單曲</p>
             </div>
-        </div>
-    </section>
 
-    <!-- ========= OFFICIAL LINKS 官方連結 ========= -->
-    <section id="official-links">
-        <div class="container">
-
-            <h2 class="section-title">OFFICIAL LINKS</h2>
-
-            <p class="section-subtitle">
-                官方連結｜音樂平台・影音平台
-            </p>
-
-            <div class="official-links">
-
-                <a href="https://www.youtube.com/@LNGSHOT4SHO"
-                   target="_blank">
-                    YouTube
-                </a>
-
-                <a href="#"
-                   target="_blank">
-                    Spotify
-                </a>
-
-                <a href="#"
-                   target="_blank">
-                    Apple Music
-                </a>
-
-                <a href="#"
-                   target="_blank">
-                    Instagram
-                </a>
-
+            <div class="song-item">
+                <h3>MOONWALKIN'</h3>
+                <p>主打歌曲</p>
             </div>
+
+            <div class="song-item">
+                <h3>MASTERPIECE</h3>
+                <p>數位單曲</p>
+            </div>
+
         </div>
-    </section>
+    </div>
+</section>
 
-    <!-- ========= 頁尾 ========= -->
-    <footer>
-        <p>LNGSHOT MUSIC ARCHIVE</p>
-        <p>MORE THAN JUST MUSIC.</p>
-        <p>© 2026 LNGSHOT MUSIC ARCHIVE</p>
-    </footer>
+<!-- 音樂影片 -->
+<section id="music-video">
+    <div class="container">
 
-    <!-- ========= JavaScript 手機選單 ========= -->
-    <script>
+        <h2 class="section-title">音樂影片</h2>
 
-        function toggleMenu() {
-            document.getElementById("menu").classList.toggle("active");
+        <p class="section-subtitle">
+            官方音樂錄影帶・表演影片
+        </p>
+
+        <div class="video-placeholder">
+            <p>▶ 官方音樂影片播放區</p>
+            <p>未來可在此加入 YouTube 影片</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- 合作作品 -->
+<section id="collaboration" class="gray-section">
+    <div class="container">
+
+        <h2 class="section-title">合作作品</h2>
+
+        <p class="section-subtitle">
+            與其他歌手合作的歌曲及音樂作品
+        </p>
+
+        <div class="song-list">
+
+            <div class="song-item">
+                <h3>4SHOBOIZ Vol.2: 4SHOVILLE</h3>
+                <p>與 Jay Park 合作</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- 官方連結 -->
+<section id="official-links">
+    <div class="container">
+
+        <h2 class="section-title">官方連結</h2>
+
+        <p class="section-subtitle">
+            音樂平台・影音平台・社群平台
+        </p>
+
+        <div class="official-links">
+
+            <a href="https://www.youtube.com/@LNGSHOT4SHO"
+               target="_blank" rel="noopener">YouTube</a>
+
+            <a href="https://open.spotify.com/"
+               target="_blank" rel="noopener">Spotify</a>
+
+            <a href="https://music.apple.com/"
+               target="_blank" rel="noopener">Apple Music</a>
+
+            <a href="https://www.instagram.com/"
+               target="_blank" rel="noopener">Instagram</a>
+
+        </div>
+    </div>
+</section>
+
+<!-- 頁尾 -->
+<footer>
+    <p>LNGSHOT 音樂典藏館</p>
+    <p>不只是音樂・探索無限可能</p>
+    <p>© 2026 LNGSHOT MUSIC ARCHIVE</p>
+</footer>
+
+<!-- 手機版選單功能 -->
+<script>
+
+function toggleMenu() {
+    document.getElementById("menu").classList.toggle("active");
+}
+
+// 點擊手機選單連結後，自動收起選單
+document.querySelectorAll("#menu a").forEach(function(item) {
+
+    item.addEventListener("click", function() {
+
+        if (window.innerWidth <= 768) {
+            document.getElementById("menu").classList.remove("active");
         }
 
-        // 點擊手機版選單後，自動收起導覽列
-        document.querySelectorAll("#menu a").forEach(function(item) {
+    });
 
-            item.addEventListener("click", function() {
+});
 
-                if (window.innerWidth <= 768) {
-                    document.getElementById("menu").classList.remove("active");
-                }
-
-            });
-
-        });
-
-    </script>
+</script>
 
 </body>
 </html>
