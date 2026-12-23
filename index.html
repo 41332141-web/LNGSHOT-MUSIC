@@ -4,9 +4,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>LNGSHOT 音樂典藏館</title>
 
 <style>
+/* ===== 全站基本設定 ===== */
 * {
     box-sizing: border-box;
     scroll-behavior: smooth;
@@ -29,15 +31,20 @@ body {
     background: var(--bg);
     color: var(--text);
     text-align: center;
-    background-image:
-        linear-gradient(rgba(0,229,255,.035) 1px, transparent 1px),
-        linear-gradient(90deg,rgba(0,229,255,.035) 1px,transparent 1px);
-    background-size: 35px 35px;
 }
 
+/* ===== 超連結 ===== */
 a {
     color: inherit;
     text-decoration: none;
+}
+
+/* ===== 科技背景效果 ===== */
+body {
+    background-image:
+        linear-gradient(rgba(0,229,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,229,255,.035) 1px, transparent 1px);
+    background-size: 35px 35px;
 }
 
 /* ===== 網站標題 ===== */
@@ -61,7 +68,7 @@ header p {
     letter-spacing: 4px;
 }
 
-/* ===== 手機選單 ===== */
+/* ===== 手機選單按鈕 ===== */
 .menu-btn {
     display: none;
     padding: 14px;
@@ -108,7 +115,7 @@ header p {
     border-bottom: 2px solid var(--cyan);
 }
 
-/* ===== 下拉選單 ===== */
+/* ===== 下拉式子選單 ===== */
 #centeredmenu ul ul {
     display: none;
     position: absolute;
@@ -196,7 +203,7 @@ section {
     box-shadow: 0 0 25px rgba(0,229,255,.5);
 }
 
-/* ===== 專輯卡片 ===== */
+/* ===== 作品卡片 ===== */
 .card-list {
     display: flex;
     justify-content: center;
@@ -243,7 +250,6 @@ section {
 }
 
 .song-item {
-    padding: 22px;
     margin-bottom: 12px;
     background: var(--panel);
     border: 1px solid var(--line);
@@ -256,16 +262,80 @@ section {
     box-shadow: 0 0 15px rgba(0,229,255,.15);
 }
 
-.song-item h3 {
-    color: var(--cyan);
-    font-size: 17px;
-    margin: 0 0 10px;
+/* ===== 可點擊歌曲標題 ===== */
+.song-item summary {
+    padding: 22px;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
 }
 
-.song-item p {
+.song-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.song-item summary h3 {
+    color: var(--cyan);
+    font-size: 17px;
+    margin: 0;
+}
+
+/* ===== 展開與收合符號 ===== */
+.toggle-icon::before {
+    content: "+";
+    color: var(--cyan);
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.song-item[open] .toggle-icon::before {
+    content: "−";
+}
+
+/* ===== 歌曲展開內容 ===== */
+.song-content {
+    padding: 20px;
+    border-top: 1px solid var(--line);
+    background: rgba(5,10,20,.5);
+    text-align: left;
+    animation: fadeIn .3s ease;
+}
+
+.song-content p {
     color: var(--muted);
     font-size: 13px;
-    margin: 0;
+    margin: 0 0 18px;
+}
+
+/* ===== Genius 按鈕 ===== */
+.genius-link {
+    display: inline-block;
+    padding: 11px 20px;
+    border: 1px solid var(--cyan);
+    color: var(--cyan);
+    font-size: 13px;
+    transition: .3s;
+}
+
+.genius-link:hover {
+    background: var(--cyan);
+    color: #07111f;
+    box-shadow: 0 0 15px rgba(0,229,255,.4);
+}
+
+/* ===== 展開動畫 ===== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 /* ===== 深色區塊 ===== */
@@ -273,49 +343,21 @@ section {
     background: rgba(16,26,48,.85);
 }
 
-/* ===== YouTube 播放器 ===== */
-.video-placeholder {
-    max-width: 900px;
+/* ===== 影片區域 ===== */
+.video-container {
+    max-width: 750px;
     margin: auto;
-    padding: 28px 20px;
-    background: var(--panel);
     border: 1px solid var(--cyan);
-    color: var(--cyan);
-    box-shadow: 0 0 20px rgba(0,229,255,.1);
-}
-
-.youtube-container {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    margin: 20px auto;
+    box-shadow: 0 0 20px rgba(0,229,255,.15);
     overflow: hidden;
-    border-radius: 12px;
     background: #000;
 }
 
-.youtube-container iframe {
-    position: absolute;
-    inset: 0;
+.video-container iframe {
     width: 100%;
-    height: 100%;
-    border: 0;
-}
-
-.youtube-channel-link {
-    display: inline-block;
-    margin-top: 14px;
-    padding: 12px 22px;
-    color: #fff;
-    background: #e62117;
-    border-radius: 6px;
-    font-weight: bold;
-    transition: .3s;
-}
-
-.youtube-channel-link:hover {
-    background: #bd1b13;
-    box-shadow: 0 0 18px rgba(230,33,23,.35);
+    aspect-ratio: 16 / 9;
+    display: block;
+    border: none;
 }
 
 /* ===== 官方連結 ===== */
@@ -351,6 +393,7 @@ footer {
 
 /* ===== 手機版 ===== */
 @media(max-width:768px) {
+
     header h1 {
         font-size: 24px;
     }
@@ -406,6 +449,10 @@ footer {
         width: 100%;
         max-width: 300px;
     }
+
+    .song-item summary {
+        padding: 18px;
+    }
 }
 </style>
 </head>
@@ -423,7 +470,7 @@ footer {
     ☰ 開啟導覽選單
 </div>
 
-<!-- ===== 主選單 ===== -->
+<!-- ===== 主選單與下拉選單 ===== -->
 <nav id="centeredmenu">
     <ul id="menu">
 
@@ -460,19 +507,19 @@ footer {
             <ul>
                 <li>
                     <a href="https://www.youtube.com/@LNGSHOT4SHO"
-                       target="_blank" rel="noopener noreferrer">YouTube</a>
+                       target="_blank" rel="noopener">YouTube</a>
                 </li>
                 <li>
                     <a href="https://open.spotify.com/"
-                       target="_blank" rel="noopener noreferrer">Spotify</a>
+                       target="_blank" rel="noopener">Spotify</a>
                 </li>
                 <li>
                     <a href="https://music.apple.com/"
-                       target="_blank" rel="noopener noreferrer">Apple Music</a>
+                       target="_blank" rel="noopener">Apple Music</a>
                 </li>
                 <li>
                     <a href="https://www.instagram.com/"
-                       target="_blank" rel="noopener noreferrer">Instagram</a>
+                       target="_blank" rel="noopener">Instagram</a>
                 </li>
             </ul>
         </li>
@@ -518,6 +565,7 @@ footer {
                     loading="lazy"
                     decoding="async"
                 >
+
                 <h3>SHOT CALLERS</h3>
                 <p>迷你專輯</p>
             </div>
@@ -530,6 +578,7 @@ footer {
                     loading="lazy"
                     decoding="async"
                 >
+
                 <h3>Training Day</h3>
                 <p>迷你專輯</p>
             </div>
@@ -542,6 +591,7 @@ footer {
                     loading="lazy"
                     decoding="async"
                 >
+
                 <h3>S.W.I.S.H.</h3>
                 <p>迷你專輯</p>
             </div>
@@ -562,20 +612,65 @@ footer {
 
         <div class="song-list">
 
-            <div class="song-item">
-                <h3>SAUCIN'</h3>
-                <p>數位單曲</p>
-            </div>
+            <!-- SAUCIN' -->
+            <details class="song-item">
+                <summary>
+                    <h3>SAUCIN'</h3>
+                    <span class="toggle-icon"></span>
+                </summary>
 
-            <div class="song-item">
-                <h3>MOONWALKIN'</h3>
-                <p>主打歌曲</p>
-            </div>
+                <div class="song-content">
+                    <p>數位單曲・LNGSHOT</p>
 
-            <div class="song-item">
-                <h3>MASTERPIECE</h3>
-                <p>數位單曲</p>
-            </div>
+                    <a
+                        href="https://genius.com/Lngshot-saucin-lyrics"
+                        target="_blank"
+                        rel="noopener"
+                        class="genius-link">
+                        View Lyrics on Genius ↗
+                    </a>
+                </div>
+            </details>
+
+            <!-- MOONWALKIN' -->
+            <details class="song-item">
+                <summary>
+                    <h3>MOONWALKIN'</h3>
+                    <span class="toggle-icon"></span>
+                </summary>
+
+                <div class="song-content">
+                    <p>主打歌曲・LNGSHOT</p>
+
+                    <a
+                        href="https://genius.com/Genius-romanizations-lngshot-moonwalkin-romanized-lyrics"
+                        target="_blank"
+                        rel="noopener"
+                        class="genius-link">
+                        View Lyrics on Genius ↗
+                    </a>
+                </div>
+            </details>
+
+            <!-- MASTERPIECE -->
+            <details class="song-item">
+                <summary>
+                    <h3>MASTERPIECE</h3>
+                    <span class="toggle-icon"></span>
+                </summary>
+
+                <div class="song-content">
+                    <p>數位單曲・LNGSHOT</p>
+
+                    <a
+                        href="https://genius.com/Lngshot-masterpiece-lyrics"
+                        target="_blank"
+                        rel="noopener"
+                        class="genius-link">
+                        View Lyrics on Genius ↗
+                    </a>
+                </div>
+            </details>
 
         </div>
     </div>
@@ -591,32 +686,27 @@ footer {
             官方音樂錄影帶・表演影片
         </p>
 
-        <div class="video-placeholder">
+        <div class="video-container">
 
-            <h3>▶ LNGSHOT 官方音樂影片</h3>
-
-            <div class="youtube-container">
-                <iframe
-                    src="https://www.youtube.com/embed/7GTAcYGse1w"
-                    title="LNGSHOT Official Music Video"
-                    loading="lazy"
-                    referrerpolicy="strict-origin-when-cross-origin"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowfullscreen>
-                </iframe>
-            </div>
-
-            <p>也可以前往 LNGSHOT 官方 YouTube 頻道觀看更多影片。</p>
-
-            <a
-                class="youtube-channel-link"
-                href="https://www.youtube.com/@LNGSHOT4SHO"
-                target="_blank"
-                rel="noopener noreferrer">
-                ▶ LNGSHOT 官方 YouTube 頻道
-            </a>
+            <iframe
+                src="https://www.youtube.com/embed/7GTAcYGse1w"
+                title="LNGSHOT Official Music Video"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+            </iframe>
 
         </div>
+
+        <p style="margin-top:20px;">
+            <a
+                href="https://www.youtube.com/@LNGSHOT4SHO"
+                target="_blank"
+                rel="noopener"
+                class="genius-link">
+                Visit Official YouTube Channel ↗
+            </a>
+        </p>
 
     </div>
 </section>
@@ -633,7 +723,7 @@ footer {
 
         <div class="song-list">
 
-            <div class="song-item">
+            <div class="song-item" style="padding:22px;">
                 <h3>4SHOBOIZ Vol.2: 4SHOVILLE</h3>
                 <p>與 Jay Park 合作</p>
             </div>
@@ -655,22 +745,22 @@ footer {
         <div class="official-links">
 
             <a href="https://www.youtube.com/@LNGSHOT4SHO"
-               target="_blank" rel="noopener noreferrer">
+               target="_blank" rel="noopener">
                 YouTube
             </a>
 
             <a href="https://open.spotify.com/"
-               target="_blank" rel="noopener noreferrer">
+               target="_blank" rel="noopener">
                 Spotify
             </a>
 
             <a href="https://music.apple.com/"
-               target="_blank" rel="noopener noreferrer">
+               target="_blank" rel="noopener">
                 Apple Music
             </a>
 
             <a href="https://www.instagram.com/"
-               target="_blank" rel="noopener noreferrer">
+               target="_blank" rel="noopener">
                 Instagram
             </a>
 
@@ -687,18 +777,24 @@ footer {
 
 <!-- ===== 手機版選單功能 ===== -->
 <script>
+
 function toggleMenu() {
     document.getElementById("menu").classList.toggle("active");
 }
 
 // 點擊手機選單連結後，自動收起選單
 document.querySelectorAll("#menu a").forEach(function(item) {
+
     item.addEventListener("click", function() {
+
         if (window.innerWidth <= 768) {
             document.getElementById("menu").classList.remove("active");
         }
+
     });
+
 });
+
 </script>
 
 </body>
