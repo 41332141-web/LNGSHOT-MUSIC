@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -33,6 +32,7 @@ body {
     text-align: center;
 }
 
+/* ===== 超連結 ===== */
 a {
     color: inherit;
     text-decoration: none;
@@ -385,18 +385,18 @@ footer {
 
 <body>
 
-<!-- 網站標題 -->
+<!-- ===== 網站標題 ===== -->
 <header>
     <h1>LNGSHOT MUSIC ARCHIVE</h1>
     <p>不只是音樂・探索無限可能</p>
 </header>
 
-<!-- 手機選單 -->
+<!-- ===== 手機選單 ===== -->
 <div class="menu-btn" onclick="toggleMenu()">
     ☰ 開啟導覽選單
 </div>
 
-<!-- 主選單與下拉選單 -->
+<!-- ===== 主選單與下拉選單 ===== -->
 <nav id="centeredmenu">
     <ul id="menu">
 
@@ -431,19 +431,32 @@ footer {
         <li>
             <a href="#official-links">官方平台 ▾</a>
             <ul>
-                <li><a href="https://www.youtube.com/@LNGSHOT4SHO" target="_blank" rel="noopener">YouTube</a></li>
-                <li><a href="https://open.spotify.com/" target="_blank" rel="noopener">Spotify</a></li>
-                <li><a href="https://music.apple.com/" target="_blank" rel="noopener">Apple Music</a></li>
-                <li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></li>
+                <li>
+                    <a href="https://www.youtube.com/@LNGSHOT4SHO"
+                       target="_blank" rel="noopener">YouTube</a>
+                </li>
+                <li>
+                    <a href="https://open.spotify.com/"
+                       target="_blank" rel="noopener">Spotify</a>
+                </li>
+                <li>
+                    <a href="https://music.apple.com/"
+                       target="_blank" rel="noopener">Apple Music</a>
+                </li>
+                <li>
+                    <a href="https://www.instagram.com/"
+                       target="_blank" rel="noopener">Instagram</a>
+                </li>
             </ul>
         </li>
 
     </ul>
 </nav>
 
-<!-- 首頁 -->
+<!-- ===== 首頁 ===== -->
 <section id="home">
     <div class="container">
+
         <h2>LNGSHOT</h2>
 
         <p>
@@ -454,10 +467,11 @@ footer {
         <a href="#discography" class="home-button">
             探索音樂作品 →
         </a>
+
     </div>
 </section>
 
-<!-- 音樂作品總覽 -->
+<!-- ===== 音樂作品總覽 ===== -->
 <section id="discography">
     <div class="container">
 
@@ -469,23 +483,41 @@ footer {
 
         <div class="card-list">
 
+            <!-- SHOT CALLERS -->
             <div class="card">
-                <img src="https://i.scdn.co/image/ab67616d0000b2739ae175cd44e09688bb7c0f4f"
-                     alt="SHOT CALLERS 專輯封面">
+                <img
+                    src="https://i.scdn.co/image/ab67616d0000b2739ae175cd44e09688bb7c0f4f"
+                    alt="SHOT CALLERS 專輯封面"
+                    loading="lazy"
+                    decoding="async"
+                >
+
                 <h3>SHOT CALLERS</h3>
                 <p>迷你專輯</p>
             </div>
 
+            <!-- Training Day -->
             <div class="card">
-                <img src="images/training-day.jpg"
-                     alt="Training Day 專輯封面">
+                <img
+                    src="https://img.91app.com/webapi/imagesV3/Original/SalePage/11647892/0/639302148363870000?v=1"
+                    alt="Training Day 專輯封面"
+                    loading="lazy"
+                    decoding="async"
+                >
+
                 <h3>Training Day</h3>
                 <p>迷你專輯</p>
             </div>
 
+            <!-- S.W.I.S.H. -->
             <div class="card">
-                <img src="images/swish.jpg"
-                     alt="S.W.I.S.H. 專輯封面">
+                <img
+                    src="https://i.scdn.co/image/ab67616d0000b27313fe1cd187180b2fd1926bf5"
+                    alt="S.W.I.S.H. 專輯封面"
+                    loading="lazy"
+                    decoding="async"
+                >
+
                 <h3>S.W.I.S.H.</h3>
                 <p>迷你專輯</p>
             </div>
@@ -494,7 +526,7 @@ footer {
     </div>
 </section>
 
-<!-- 單曲介紹 -->
+<!-- ===== 單曲介紹 ===== -->
 <section id="singles" class="gray-section">
     <div class="container">
 
@@ -525,7 +557,7 @@ footer {
     </div>
 </section>
 
-<!-- 音樂影片 -->
+<!-- ===== 音樂影片 ===== -->
 <section id="music-video">
     <div class="container">
 
@@ -543,7 +575,7 @@ footer {
     </div>
 </section>
 
-<!-- 合作作品 -->
+<!-- ===== 合作作品 ===== -->
 <section id="collaboration" class="gray-section">
     <div class="container">
 
@@ -564,7 +596,7 @@ footer {
     </div>
 </section>
 
-<!-- 官方連結 -->
+<!-- ===== 官方連結 ===== -->
 <section id="official-links">
     <div class="container">
 
@@ -577,29 +609,37 @@ footer {
         <div class="official-links">
 
             <a href="https://www.youtube.com/@LNGSHOT4SHO"
-               target="_blank" rel="noopener">YouTube</a>
+               target="_blank" rel="noopener">
+                YouTube
+            </a>
 
             <a href="https://open.spotify.com/"
-               target="_blank" rel="noopener">Spotify</a>
+               target="_blank" rel="noopener">
+                Spotify
+            </a>
 
             <a href="https://music.apple.com/"
-               target="_blank" rel="noopener">Apple Music</a>
+               target="_blank" rel="noopener">
+                Apple Music
+            </a>
 
             <a href="https://www.instagram.com/"
-               target="_blank" rel="noopener">Instagram</a>
+               target="_blank" rel="noopener">
+                Instagram
+            </a>
 
         </div>
     </div>
 </section>
 
-<!-- 頁尾 -->
+<!-- ===== 頁尾 ===== -->
 <footer>
     <p>LNGSHOT 音樂典藏館</p>
     <p>不只是音樂・探索無限可能</p>
     <p>© 2026 LNGSHOT MUSIC ARCHIVE</p>
 </footer>
 
-<!-- 手機版選單功能 -->
+<!-- ===== 手機版選單功能 ===== -->
 <script>
 
 function toggleMenu() {
